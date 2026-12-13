@@ -41,7 +41,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GORELEASER_TOKEN }}
+          password: ${{ github.token }}
       - name: run goreleaser
         uses: goreleaser/goreleaser-action@v7
         with:
@@ -49,4 +49,4 @@ jobs:
           version: "~> v2"
           args: release --clean
         env:
-          GITHUB_TOKEN: ${{ secrets.GORELEASER_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
